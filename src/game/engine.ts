@@ -450,7 +450,7 @@ export class ArenaGameEngine {
 
     // Periodic decision check
     if (state.decisionTimer <= 0) {
-      state.decisionTimer = diff === 'hard' ? 0.05 : diff === 'medium' ? 0.18 : 0.45;
+      state.decisionTimer = diff === 'hard' ? 0.05 : diff === 'medium' ? 0.18 : 0.65;
 
       if (wh && diff !== 'easy') {
         const targetIsHigh = (opponent && opponent.y < 350) || (nearestCrate && nearestCrate.y < 350);
@@ -576,7 +576,7 @@ export class ArenaGameEngine {
     }
 
     // Movement speed & physics acceleration
-    const speedMult = diff === 'easy' ? 0.72 : diff === 'medium' ? 0.96 : 1.16;
+    const speedMult = diff === 'easy' ? 0.58 : diff === 'medium' ? 0.96 : 1.16;
     const maxSpeed = PHYSICS.MAX_MOVE_SPEED * speedMult;
     const accel = p.onGround ? PHYSICS.MOVE_ACCEL : PHYSICS.AIR_ACCEL;
     const decel = p.onGround ? PHYSICS.MOVE_DECEL : PHYSICS.AIR_DECEL;
@@ -691,10 +691,10 @@ export class ArenaGameEngine {
       const oppDx = (opponent.x + opponent.width / 2) - (p.x + p.width / 2);
       const oppDy = (opponent.y + opponent.height / 2) - (p.y + p.height / 2);
       const isFacingOpp = (oppDx >= 0 && p.facing === 1) || (oppDx < 0 && p.facing === -1);
-      const losTolerance = diff === 'hard' ? 120 : diff === 'medium' ? 80 : 45;
-      const inLineOfSight = Math.abs(oppDy) < losTolerance || (Math.abs(p.vy) > 80 && Math.abs(oppDy) < losTolerance + 55);
-      const range = diff === 'easy' ? 400 : diff === 'medium' ? 720 : 1100;
-      const fireChance = diff === 'easy' ? 0.35 : diff === 'medium' ? 0.85 : 1.0;
+      const losTolerance = diff === 'hard' ? 120 : diff === 'medium' ? 80 : 32;
+      const inLineOfSight = Math.abs(oppDy) < losTolerance || (diff !== 'easy' && Math.abs(p.vy) > 80 && Math.abs(oppDy) < losTolerance + 55);
+      const range = diff === 'easy' ? 320 : diff === 'medium' ? 720 : 1100;
+      const fireChance = diff === 'easy' ? 0.15 : diff === 'medium' ? 0.85 : 1.0;
 
       if (closestOppDist < range && isFacingOpp && inLineOfSight) {
         if (p.fireCooldown <= 0 && !p.isRecharging && p.burstRemaining <= 0 && Math.random() < fireChance) {
@@ -1138,10 +1138,20 @@ export class ArenaGameEngine {
               plat.h
             )
           ) {
+            if (proj.shape === 'triangle' && plat.kind === 'wall') {
+              proj.vx = -proj.vx;
+              proj.x = proj.vx > 0 ? plat.x + plat.w + wallHitRadius + 1 : plat.x - wallHitRadius - 1;
+              soundEngine.playImpact(false, proj.level);
+              this.spawnParticles(proj.x, proj.y, 4, proj.color, 90, 'triangle');
+              resolved = true;
+              break;
+            }
             hitWall = true;
             break;
           }
         }
+
+        if (resolved) break;
 
         if (hitWall) {
           soundEngine.playImpact(false, proj.level);

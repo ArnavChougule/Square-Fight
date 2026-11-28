@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { ExternalLink, Home, Medal, RotateCcw, Sparkles, Trophy } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { GAME_MODES } from '../game/constants';
+import { useDeviceInfo } from '../game/device';
 import { ARENA_MAPS } from '../game/maps';
 import { MatchResult } from '../game/types';
 
@@ -678,6 +679,7 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
   }, [onRematch]);
   const modeInfo = GAME_MODES[result.mode];
   const mapInfo = ARENA_MAPS[result.mapId];
+  const device = useDeviceInfo();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reducedMotion = Boolean(useReducedMotion());
   const isDraw = result.winnerType === 'draw';
@@ -958,6 +960,71 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
   const rankCounts = new Map<number, number>();
   for (const r of result.standings) {
     rankCounts.set(r.rank, (rankCounts.get(r.rank) ?? 0) + 1);
+  }
+
+  if (device.isTouchDevice) {
+    return (
+      <div className="relative h-screen w-screen overflow-hidden bg-[#0B0F17] text-slate-100 flex flex-col justify-between p-3">
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none fixed inset-0 z-0"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between max-w-2xl w-full mx-auto bg-[#111724]/95 border border-slate-800 rounded-xl p-3 shadow-2xl">
+          {/* Compact Winner Header */}
+          <div className="text-center border-b border-slate-800 pb-2">
+            <div className="inline-flex items-center gap-1.5 text-amber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5" />
+              <span>{modeInfo.name} · {mapInfo.name}</span>
+            </div>
+            <h1
+              className="font-display text-xl sm:text-2xl font-extrabold mt-0.5 truncate"
+              style={{ color: isDraw ? '#F1F5F9' : result.winnerColor }}
+            >
+              {result.winnerLabel}
+            </h1>
+          </div>
+
+          {/* Compact Standings */}
+          <div className="my-2 space-y-1.5 overflow-y-auto">
+            {result.standings.map((row) => (
+              <div
+                key={row.id}
+                className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#0B0F17] border border-slate-800/80 text-xs"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="font-mono font-bold text-slate-400 w-6">{formatOrdinal(row.rank)}</span>
+                  <span className="w-2.5 h-2.5 rounded-xs shrink-0" style={{ backgroundColor: row.color }} />
+                  <span className="font-semibold text-slate-100 truncate">{row.name}</span>
+                </div>
+                <div className="flex items-center gap-3 font-mono tabular-nums text-[11px] shrink-0">
+                  <span className="text-amber-400 font-bold">{row.score} pts</span>
+                  <span className="text-slate-400">{row.kills}K / {row.deaths}D</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Compact Action Buttons */}
+          <div className="flex items-center justify-center gap-3 pt-1">
+            <button
+              onClick={onReturnMenu}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs cursor-pointer"
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Menu</span>
+            </button>
+            <button
+              onClick={onRematch}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg shadow-amber-500/25"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Play Again</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (

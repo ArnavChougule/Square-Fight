@@ -346,7 +346,7 @@ export const GameView: React.FC<GameViewProps> = ({
 
           <button
             onClick={() => setPaused((p) => !p)}
-            title="Pause Match (Esc)"
+            title={device.isTouchDevice ? 'Pause Match' : 'Pause Match (Esc)'}
             className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#121A2B] hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Pause className="w-3.5 h-3.5" />
@@ -519,13 +519,19 @@ export const GameView: React.FC<GameViewProps> = ({
                     <span className="font-bold" style={{ color: playerHud?.color || '#CBD5E1' }}>
                       {ps.name}:
                     </span>
-                    <span>
-                      {formatKeyCode(ps.bindings.left)}/{formatKeyCode(ps.bindings.right)} Move
-                    </span>
-                    <span className="text-slate-600">·</span>
-                    <span>{formatKeyCode(ps.bindings.jump)} Jump</span>
-                    <span className="text-slate-600">·</span>
-                    <span>{formatKeyCode(ps.bindings.shoot)} Shoot</span>
+                    {device.isTouchDevice ? (
+                      <span>Joystick Move &amp; Jump Up · Buttons Jump &amp; Shoot</span>
+                    ) : (
+                      <>
+                        <span>
+                          {formatKeyCode(ps.bindings.left)}/{formatKeyCode(ps.bindings.right)} Move
+                        </span>
+                        <span className="text-slate-600">·</span>
+                        <span>{formatKeyCode(ps.bindings.jump)} Jump</span>
+                        <span className="text-slate-600">·</span>
+                        <span>{formatKeyCode(ps.bindings.shoot)} Shoot</span>
+                      </>
+                    )}
                   </div>
                 );
               })}

@@ -276,13 +276,19 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                       ))}
                     </div>
 
-                    {/* Clean Key Controls Reminder */}
+                    {/* Clean Controls Reminder */}
                     <div className="text-[11px] font-mono text-slate-400 flex items-center gap-2">
-                      <span>{formatKeyCode(p1.bindings.left)}/{formatKeyCode(p1.bindings.right)} Move</span>
-                      <span>·</span>
-                      <span>{formatKeyCode(p1.bindings.jump)} Jump</span>
-                      <span>·</span>
-                      <span className="text-amber-400 font-bold">{formatKeyCode(p1.bindings.shoot)} Shoot</span>
+                      {device.isTouchDevice ? (
+                        <span>Joystick: Move &amp; Jump Up · Buttons: Jump &amp; Shoot</span>
+                      ) : (
+                        <>
+                          <span>{formatKeyCode(p1.bindings.left)}/{formatKeyCode(p1.bindings.right)} Move</span>
+                          <span>·</span>
+                          <span>{formatKeyCode(p1.bindings.jump)} Jump</span>
+                          <span>·</span>
+                          <span className="text-amber-400 font-bold">{formatKeyCode(p1.bindings.shoot)} Shoot</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
@@ -370,13 +376,19 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                       </div>
                     </div>
 
-                    {/* Keys Display */}
+                    {/* Controls Display */}
                     <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between bg-[#111724] px-2.5 py-1.5 rounded border border-slate-800/80">
-                      <span>{formatKeyCode(player.bindings.left)}/{formatKeyCode(player.bindings.right)} Move</span>
-                      <span>·</span>
-                      <span>{formatKeyCode(player.bindings.jump)} Jump</span>
-                      <span>·</span>
-                      <span className="text-amber-400 font-bold">{formatKeyCode(player.bindings.shoot)} Fire</span>
+                      {device.isTouchDevice ? (
+                        <span>Touch: Joystick + Jump &amp; Shoot Buttons</span>
+                      ) : (
+                        <>
+                          <span>{formatKeyCode(player.bindings.left)}/{formatKeyCode(player.bindings.right)} Move</span>
+                          <span>·</span>
+                          <span>{formatKeyCode(player.bindings.jump)} Jump</span>
+                          <span>·</span>
+                          <span className="text-amber-400 font-bold">{formatKeyCode(player.bindings.shoot)} Fire</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
