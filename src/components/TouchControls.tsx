@@ -124,7 +124,7 @@ const JoystickPad: React.FC<PadProps> = ({
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className={`pointer-events-auto relative flex items-center justify-center rounded-full border-2 ${borderClass} bg-slate-900/50 backdrop-blur-sm shadow-lg ${
+      className={`pointer-events-auto relative flex items-center justify-center rounded-full border-2 ${borderClass} bg-transparent ${
         compact ? 'h-20 w-20 sm:h-24 sm:w-24' : 'h-28 w-28 sm:h-32 sm:w-32'
       }`}
       aria-label={label ? `${label} Joystick` : 'Movement Joystick'}
@@ -211,7 +211,7 @@ const ActionButtons: React.FC<PadProps> = ({
           inputManager.setVirtualKey(bindings.jump, false);
           jumpBtnRef.current?.classList.remove('scale-95', 'ring-2', 'ring-sky-300', 'bg-sky-500/40');
         }}
-        className={`flex flex-col items-center justify-center rounded-full border-2 border-sky-400/55 bg-sky-500/20 text-sky-100 backdrop-blur-sm shadow-lg transition-transform duration-75 ${
+        className={`flex flex-col items-center justify-center rounded-full border-2 border-sky-400/70 bg-transparent text-sky-200 transition-transform duration-75 ${
           compact ? 'h-12 w-12 sm:h-14 sm:w-14' : 'h-16 w-16 sm:h-20 sm:w-20'
         }`}
         aria-label="Jump"
@@ -250,7 +250,7 @@ const ActionButtons: React.FC<PadProps> = ({
           inputManager.setVirtualKey(bindings.shoot, false);
           shootBtnRef.current?.classList.remove('scale-95', 'ring-2', 'ring-amber-300', 'bg-amber-500/45');
         }}
-        className={`flex flex-col items-center justify-center rounded-full border-2 border-amber-400/65 bg-amber-500/25 text-amber-100 backdrop-blur-sm shadow-xl transition-transform duration-75 ${
+        className={`flex flex-col items-center justify-center rounded-full border-2 border-amber-400/75 bg-transparent text-amber-200 transition-transform duration-75 ${
           compact ? 'h-14 w-14 sm:h-16 sm:w-16' : 'h-20 w-20 sm:h-24 sm:w-24'
         }`}
         aria-label="Shoot"

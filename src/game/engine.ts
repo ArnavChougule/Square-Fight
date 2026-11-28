@@ -576,7 +576,7 @@ export class ArenaGameEngine {
     }
 
     // Movement speed & physics acceleration
-    const speedMult = diff === 'easy' ? 0.58 : diff === 'medium' ? 0.96 : 1.16;
+    const speedMult = diff === 'easy' ? 0.45 : diff === 'medium' ? 0.96 : 1.16;
     const maxSpeed = PHYSICS.MAX_MOVE_SPEED * speedMult;
     const accel = p.onGround ? PHYSICS.MOVE_ACCEL : PHYSICS.AIR_ACCEL;
     const decel = p.onGround ? PHYSICS.MOVE_DECEL : PHYSICS.AIR_DECEL;
@@ -699,6 +699,9 @@ export class ArenaGameEngine {
       if (closestOppDist < range && isFacingOpp && inLineOfSight) {
         if (p.fireCooldown <= 0 && !p.isRecharging && p.burstRemaining <= 0 && Math.random() < fireChance) {
           this.triggerEquipmentFire(p);
+          if (diff === 'easy') {
+            p.fireCooldown += 1.4;
+          }
         }
       }
     }
