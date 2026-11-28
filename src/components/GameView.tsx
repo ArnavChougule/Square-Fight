@@ -373,13 +373,13 @@ export const GameView: React.FC<GameViewProps> = ({
               </div>
 
               {hud.activeEvent.warning && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-20 px-4">
+                <div className="pointer-events-none absolute inset-x-0 top-11 sm:top-14 flex items-center justify-center z-20 px-4">
                   <div
-                    className="px-6 py-3 rounded-xl bg-[#0D131F]/90 border-2 shadow-2xl text-center backdrop-blur-sm"
+                    className="px-3 py-1 sm:px-5 sm:py-2 rounded-lg bg-[#0D131F]/90 border-2 shadow-xl text-center backdrop-blur-sm"
                     style={{ borderColor: hud.activeEvent.color }}
                   >
                     <div
-                      className="font-display text-3xl sm:text-5xl font-extrabold tracking-wide uppercase drop-shadow-lg"
+                      className="font-display text-sm sm:text-2xl md:text-3xl font-extrabold tracking-wide uppercase drop-shadow"
                       style={{ color: hud.activeEvent.color }}
                     >
                       {hud.activeEvent.label} STARTS!
@@ -400,9 +400,9 @@ export const GameView: React.FC<GameViewProps> = ({
           )}
 
           {hud?.activeShift?.warning && !paused && !isPortraitBlocked && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-20 px-4">
-              <div className="px-6 py-3 rounded-xl bg-[#0D131F]/90 border-2 border-sky-400 shadow-2xl text-center backdrop-blur-sm">
-                <div className="font-display text-3xl sm:text-5xl font-extrabold tracking-wide uppercase text-sky-400 drop-shadow-lg">
+            <div className="pointer-events-none absolute inset-x-0 top-11 sm:top-14 flex items-center justify-center z-20 px-4">
+              <div className="px-3 py-1 sm:px-5 sm:py-2 rounded-lg bg-[#0D131F]/90 border-2 border-sky-400 shadow-xl text-center backdrop-blur-sm">
+                <div className="font-display text-sm sm:text-2xl md:text-3xl font-extrabold tracking-wide uppercase text-sky-400 drop-shadow">
                   {hud.activeShift.label}
                 </div>
               </div>

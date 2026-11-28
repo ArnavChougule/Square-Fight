@@ -44,6 +44,7 @@ const JoystickPad: React.FC<PadProps> = ({
     pointerIdRef.current = null;
     inputManager.setVirtualKey(bindings.left, false);
     inputManager.setVirtualKey(bindings.right, false);
+    inputManager.setVirtualKey(bindings.jump, false);
     if (knobRef.current) {
       knobRef.current.style.transform = 'translate3d(0px, 0px, 0)';
     }
@@ -82,8 +83,10 @@ const JoystickPad: React.FC<PadProps> = ({
     }
 
     const deadzone = compact ? 9 : 12;
+    const jumpThreshold = compact ? -18 : -22;
     inputManager.setVirtualKey(bindings.left, dx < -deadzone);
     inputManager.setVirtualKey(bindings.right, dx > deadzone);
+    inputManager.setVirtualKey(bindings.jump, dy < jumpThreshold);
   };
 
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -181,46 +184,7 @@ const ActionButtons: React.FC<PadProps> = ({
   }, [bindings]);
 
   return (
-    <div className={`pointer-events-auto flex items-end ${compact ? 'gap-2' : 'gap-3 sm:gap-4'}`}>
-      <button
-        ref={jumpBtnRef}
-        type="button"
-        onPointerDown={(e) => {
-          if (disabled || jumpPointerId.current !== null) return;
-          e.preventDefault();
-          e.stopPropagation();
-          e.currentTarget.setPointerCapture(e.pointerId);
-          jumpPointerId.current = e.pointerId;
-          inputManager.setVirtualKey(bindings.jump, true);
-          jumpBtnRef.current?.classList.add('scale-95', 'ring-2', 'ring-sky-300', 'bg-sky-500/40');
-          hapticTap();
-        }}
-        onPointerUp={(e) => {
-          if (jumpPointerId.current !== e.pointerId) return;
-          e.preventDefault();
-          jumpPointerId.current = null;
-          inputManager.setVirtualKey(bindings.jump, false);
-          jumpBtnRef.current?.classList.remove('scale-95', 'ring-2', 'ring-sky-300', 'bg-sky-500/40');
-        }}
-        onPointerCancel={(e) => {
-          if (jumpPointerId.current !== e.pointerId) return;
-          jumpPointerId.current = null;
-          inputManager.setVirtualKey(bindings.jump, false);
-          jumpBtnRef.current?.classList.remove('scale-95', 'ring-2', 'ring-sky-300', 'bg-sky-500/40');
-        }}
-        className={`flex flex-col items-center justify-center rounded-full border-2 border-sky-400/55 bg-sky-500/20 text-sky-100 backdrop-blur-sm shadow-lg transition-transform duration-75 ${
-          compact ? 'h-12 w-12 sm:h-14 sm:w-14' : 'h-16 w-16 sm:h-20 sm:w-20'
-        }`}
-        aria-label="Jump"
-      >
-        <ArrowUp className={compact ? 'h-5 w-5' : 'h-6 w-6 sm:h-7 sm:w-7'} />
-        {!compact && (
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider mt-0.5">
-            Jump
-          </span>
-        )}
-      </button>
-
+    <div className="pointer-events-auto flex items-end">
       <button
         ref={shootBtnRef}
         type="button"

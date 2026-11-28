@@ -969,13 +969,13 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-8 pb-12">
+      <div className="relative z-10 max-w-4xl mx-auto px-3 py-2 sm:px-6 sm:py-6">
         {/* Unified Celebration Header & Realistic Stepped Championship Podium */}
         <motion.section
           initial={reducedMotion ? undefined : { opacity: 0, scale: 0.94, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-          className="relative overflow-hidden bg-[#111724]/95 border rounded-xl pt-7 px-6 pb-0 shadow-2xl"
+          className="relative overflow-hidden bg-[#111724]/95 border rounded-xl pt-3 px-3 sm:pt-7 sm:px-6 pb-0 shadow-2xl"
           style={{
             borderColor: isDraw ? '#334155' : `${result.winnerColor}77`,
             boxShadow: isDraw
