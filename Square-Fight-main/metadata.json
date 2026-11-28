@@ -1,6 +1,0 @@
-{
-  "name": "ARENA – Local Multiplayer",
-  "description": "Fast-paced 2D local multiplayer arena shooter for 2 to 4 players with five weapons, five arenas, dynamic loot crates, and custom game modes.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
