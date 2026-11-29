@@ -1036,6 +1036,41 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
         aria-hidden="true"
       />
 
+      {/* Desktop-only Left Side Button: Vihaan's Game */}
+      <div className="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-20">
+        <a
+          href="#"
+          onClick={(e) => e.preventDefault()}
+          className="group flex flex-col items-start gap-1 px-3.5 py-2.5 rounded-xl bg-[#111724]/90 hover:bg-[#161F30] border border-sky-500/40 hover:border-sky-400 shadow-lg transition-all max-w-[170px]"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 group-hover:text-sky-200">
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            <span>Vihaan&apos;s Game</span>
+          </span>
+          <span className="text-[10px] text-slate-400 leading-tight">
+            Check it out soon!
+          </span>
+        </a>
+      </div>
+
+      {/* Desktop-only Right Side Button: Play Advait Gupta's Game */}
+      <div className="hidden lg:flex fixed right-4 top-1/2 -translate-y-1/2 z-20">
+        <a
+          href="https://cargaming.ai.studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex flex-col items-start gap-1 px-3.5 py-2.5 rounded-xl bg-[#111724]/90 hover:bg-[#161F30] border border-amber-500/50 hover:border-amber-400 shadow-lg shadow-amber-500/10 transition-all max-w-[185px]"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 group-hover:text-amber-200">
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            <span>Play Advait Gupta&apos;s Game</span>
+          </span>
+          <span className="text-[10px] text-slate-300 leading-tight">
+            Thrilling F1 Car Racing — race now!
+          </span>
+        </a>
+      </div>
+
       <div className="relative z-10 max-w-4xl mx-auto px-3 py-2 sm:px-6 sm:py-6">
         {/* Unified Celebration Header & Realistic Stepped Championship Podium */}
         <motion.section
