@@ -14,7 +14,7 @@ export const PLAYER_COLORS: PlayerColorOption[] = [
   { id: 'amber', name: 'Solar Amber', hex: '#F59E0B', lightHex: '#FDE68A', darkHex: '#B45309' },
   { id: 'emerald', name: 'Jade Emerald', hex: '#10B981', lightHex: '#A7F3D0', darkHex: '#047857' },
   { id: 'violet', name: 'Electric Violet', hex: '#A78BFA', lightHex: '#DDD6FE', darkHex: '#6D28D9' },
-  { id: 'orange', name: 'Blaze Orange', hex: '#FB923C', lightHex: '#FED7AA', darkHex: '#C2410C' },
+  { id: 'pink', name: 'Neon Pink', hex: '#EC4899', lightHex: '#FBCFE8', darkHex: '#BE185D' },
   { id: 'black', name: 'Shadow Black', hex: '#18181B', lightHex: '#E2E8F0', darkHex: '#09090B' },
 ];
 

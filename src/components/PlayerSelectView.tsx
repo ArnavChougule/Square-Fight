@@ -377,7 +377,7 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                                 updatePlayer(idx, { colorId: c.id });
                               }}
                               title={isTaken ? `${c.name} (click to swap)` : c.name}
-                              className={`w-3.5 h-3.5 rounded transition-transform cursor-pointer ${
+                              className={`w-4 h-4 rounded border border-slate-500/60 transition-transform cursor-pointer ${
                                 isSelected
                                   ? 'ring-2 ring-white scale-110'
                                   : isTaken
