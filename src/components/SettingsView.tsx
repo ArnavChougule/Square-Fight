@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ShieldAlert, X } from 'lucide-react';
-import { GAME_MODES } from '../game/constants';
+import { ArrowLeft, ChevronDown, Keyboard, ShieldAlert, X } from 'lucide-react';
+import { GAME_MODES, formatKeyCode } from '../game/constants';
 import { AppSettings, GameModeId } from '../game/types';
 
 interface SettingsViewProps {
