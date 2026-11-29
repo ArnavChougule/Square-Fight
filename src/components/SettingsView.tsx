@@ -16,6 +16,30 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onBack,
 }) => {
   const [showLastStandingDialog, setShowLastStandingDialog] = useState(false);
+  const [showKeyBindings, setShowKeyBindings] = useState(false);
+  const [listeningFor, setListeningFor] = useState<{
+    playerIdx: number;
+    action: 'left' | 'right' | 'jump' | 'shoot';
+  } | null>(null);
+
+  useEffect(() => {
+    if (!listeningFor) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.code !== 'Escape') {
+        const nextSetups = settings.playerSetups.map((ps, idx) =>
+          idx === listeningFor.playerIdx
+            ? { ...ps, bindings: { ...ps.bindings, [listeningFor.action]: e.code } }
+            : ps
+        );
+        onUpdateSettings({ ...settings, playerSetups: nextSetups });
+      }
+      setListeningFor(null);
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [listeningFor, settings, onUpdateSettings]);
 
   useEffect(() => {
     if (!showLastStandingDialog) return;
@@ -115,6 +139,59 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* Last One Standing Mode Confirmation Dialog */}
+      {/* Collapsible Advanced Key Bindings */}
+      <section className="bg-[#111724] border border-slate-800/80 rounded-lg overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowKeyBindings((prev) => !prev)}
+          className="w-full flex items-center justify-between px-4 py-3 text-xs font-mono text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Keyboard className="w-4 h-4 text-amber-400/80" />
+            <span>Advanced: Keyboard &amp; Arrow Key Bindings</span>
+          </span>
+          <ChevronDown
+            className={`w-4 h-4 transition-transform ${showKeyBindings ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        {showKeyBindings && (
+          <div className="px-4 pb-4 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {settings.playerSetups.map((ps, idx) => (
+              <div
+                key={ps.id}
+                className="bg-[#0B0F17] border border-slate-800 rounded-md p-3 space-y-2"
+              >
+                <div className="text-xs font-bold text-slate-200">{ps.name}</div>
+                <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
+                  {(['left', 'right', 'jump', 'shoot'] as const).map((action) => {
+                    const isListening =
+                      listeningFor?.playerIdx === idx && listeningFor?.action === action;
+                    return (
+                      <button
+                        key={action}
+                        type="button"
+                        onClick={() => setListeningFor({ playerIdx: idx, action })}
+                        className={`flex items-center justify-between px-2 py-1.5 rounded border cursor-pointer transition-colors ${
+                          isListening
+                            ? 'border-amber-400 bg-amber-500/20 text-amber-300'
+                            : 'border-slate-800 bg-[#111724] text-slate-300 hover:border-slate-700'
+                        }`}
+                      >
+                        <span className="capitalize text-slate-400">{action}:</span>
+                        <span className="font-bold">
+                          {isListening ? 'Press key...' : formatKeyCode(ps.bindings[action])}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {showLastStandingDialog && (
         <div
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
