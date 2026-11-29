@@ -359,14 +359,29 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                           return (
                             <button
                               key={c.id}
-                              disabled={isTaken}
-                              onClick={() => updatePlayer(idx, { colorId: c.id })}
-                              title={c.name}
+                              onClick={() => {
+                                if (isTaken) {
+                                  const otherIdx = activePlayers.findIndex(
+                                    (p, i) => i !== idx && p.colorId === c.id
+                                  );
+                                  if (otherIdx !== -1) {
+                                    const nextSetups = settings.playerSetups.map((p, i) => {
+                                      if (i === idx) return { ...p, colorId: c.id };
+                                      if (i === otherIdx) return { ...p, colorId: player.colorId };
+                                      return p;
+                                    });
+                                    onUpdateSettings({ ...settings, playerSetups: nextSetups });
+                                    return;
+                                  }
+                                }
+                                updatePlayer(idx, { colorId: c.id });
+                              }}
+                              title={isTaken ? `${c.name} (click to swap)` : c.name}
                               className={`w-3.5 h-3.5 rounded transition-transform cursor-pointer ${
                                 isSelected
                                   ? 'ring-2 ring-white scale-110'
                                   : isTaken
-                                  ? 'opacity-20 cursor-not-allowed'
+                                  ? 'opacity-50 hover:opacity-100 hover:scale-105'
                                   : 'hover:scale-105'
                               }`}
                               style={{ backgroundColor: c.hex }}
