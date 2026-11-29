@@ -16,7 +16,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onBack,
 }) => {
   const [showLastStandingDialog, setShowLastStandingDialog] = useState(false);
-  const [showKeyBindings, setShowKeyBindings] = useState(false);
+  const [showKeyBindings, setShowKeyBindings] = useState(true);
   const [listeningFor, setListeningFor] = useState<{
     playerIdx: number;
     action: 'left' | 'right' | 'jump' | 'shoot';
