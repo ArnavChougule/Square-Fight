@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { HelpCircle, Play } from 'lucide-react';
+import { HelpCircle, Play, Settings } from 'lucide-react';
 import { soundEngine } from './game/audio';
 import { loadSettings, resetSettingsStorage, saveSettings } from './game/storage';
 import { AppSettings, MatchResult, ScreenState } from './game/types';
@@ -81,14 +81,24 @@ export default function App() {
               <span>PLAY</span>
             </button>
 
-            {/* How to Play Option */}
-            <button
-              onClick={() => setScreen('HOW_TO_PLAY')}
-              className="inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
-            >
-              <HelpCircle className="w-4 h-4" />
-              <span>How to Play</span>
-            </button>
+            {/* How to Play & Settings Options */}
+            <div className="flex items-center justify-center gap-6">
+              <button
+                onClick={() => setScreen('HOW_TO_PLAY')}
+                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+              >
+                <HelpCircle className="w-4 h-4" />
+                <span>How to Play</span>
+              </button>
+
+              <button
+                onClick={() => setScreen('SETTINGS')}
+                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+              >
+                <Settings className="w-4 h-4" />
+                <span>Settings</span>
+              </button>
+            </div>
           </div>
         </main>
       )}
