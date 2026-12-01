@@ -1,7 +1,7 @@
 import { DEFAULT_MATCH_SETTINGS, DEFAULT_PLAYER_SETUPS, DEFAULT_SETTINGS } from './constants';
 import { AppSettings, GameModeId, MapId } from './types';
 
-const STORAGE_KEY = 'arena_local_multiplayer_settings_v7';
+const STORAGE_KEY = 'arena_local_multiplayer_settings_v8';
 
 function normalizeMode(mode: unknown): GameModeId {
   return mode === 'LAST_PLAYER_STANDING' ? 'LAST_PLAYER_STANDING' : 'CLASSIC';
