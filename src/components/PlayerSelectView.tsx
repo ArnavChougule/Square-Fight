@@ -487,17 +487,27 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
 
             {/* STEP 5: Creative Pre-Match Controls Screen */}
             {step === 5 && (
-              <div className="space-y-5">
-                <div className="text-center">
-                  <div className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
-                    Get Ready
-                  </div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-100">
-                    Fighter Controls
+              <div className="space-y-6 text-center">
+                <div>
+                  <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-wide text-slate-100 uppercase">
+                    Controls
                   </h2>
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mt-1">
+                    {device.isTouchDevice
+                      ? 'Use on-screen joystick & buttons'
+                      : 'Each fighter uses their own keys'}
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div
+                  className={`grid gap-4 justify-center ${
+                    activePlayers.length === 2
+                      ? 'grid-cols-2 max-w-md mx-auto'
+                      : activePlayers.length === 3
+                      ? 'grid-cols-3 max-w-2xl mx-auto'
+                      : 'grid-cols-2 sm:grid-cols-4'
+                  }`}
+                >
                   {activePlayers.map((player, idx) => {
                     const isBot = isSolo && idx >= 1;
                     const colorObj =
@@ -505,72 +515,109 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                     return (
                       <div
                         key={player.id}
-                        className="relative bg-[#0B0F17] border-2 rounded-xl p-4 pt-6 mt-3"
+                        className="relative flex flex-col rounded-2xl border-2 bg-[#0B0F17]/90 pt-4 pb-5 px-3 shadow-lg"
                         style={{ borderColor: colorObj.hex }}
                       >
-                        {/* Character & Name on Top of Box */}
-                        <div className="absolute -top-4 left-4 flex items-center gap-2 bg-[#111724] px-2.5 py-1 rounded-lg border border-slate-700 shadow">
+                        {/* Top Name Pill */}
+                        <div
+                          className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wide text-white shadow whitespace-nowrap"
+                          style={{ backgroundColor: colorObj.hex }}
+                        >
+                          {player.name}
+                        </div>
+
+                        {/* Top Half: Square Character */}
+                        <div className="flex items-center justify-center py-4">
                           <div
-                            className="w-5 h-5 rounded border-2"
+                            className="w-12 h-12 rounded-lg border-2 flex items-center justify-center gap-1.5 shadow-md"
                             style={{
                               backgroundColor: colorObj.hex,
                               borderColor: colorObj.lightHex,
                             }}
-                          />
-                          <span className="font-display font-bold text-xs text-slate-100">
-                            {player.name}
-                          </span>
+                          >
+                            <span className="w-2 h-2 rounded-full bg-white" />
+                            <span className="w-2 h-2 rounded-full bg-white" />
+                          </div>
                         </div>
 
-                        {isBot ? (
-                          <div className="text-xs text-sky-300 font-mono flex items-center gap-2 py-1">
-                            <Bot className="w-4 h-4" />
-                            <span>AI Robot ({cpuDifficulty.toUpperCase()})</span>
-                          </div>
-                        ) : device.isTouchDevice ? (
-                          <div className="space-y-1 text-xs font-mono text-slate-300">
-                            <div>
-                              <span className="text-amber-400 font-bold">Joystick:</span> Move &amp; Jump Up
+                        {/* Divider Line */}
+                        <div
+                          className="h-0.5 w-full opacity-60 my-2"
+                          style={{ backgroundColor: colorObj.hex }}
+                        />
+
+                        {/* Bottom Half: Keycaps / Touch / Bot */}
+                        <div className="flex-1 flex flex-col items-center justify-center py-2">
+                          {isBot ? (
+                            <div className="flex flex-col items-center gap-1 text-sky-300 font-mono text-xs">
+                              <Bot className="w-6 h-6" />
+                              <span className="font-bold uppercase">{cpuDifficulty} AI</span>
                             </div>
-                            <div>
-                              <span className="text-sky-400 font-bold">Jump / Shoot:</span> Right Buttons
+                          ) : device.isTouchDevice ? (
+                            <div className="text-[11px] font-mono text-slate-300 space-y-1">
+                              <div className="font-bold text-slate-100">Joystick + Jump</div>
+                              <div className="text-amber-400 font-bold">Shoot Button</div>
                             </div>
-                          </div>
-                        ) : (
-                          <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
-                            <div className="bg-[#111724] rounded p-1.5 border border-slate-800">
-                              <div className="text-slate-400">Move</div>
-                              <div className="font-bold text-slate-100 mt-0.5">
-                                {formatKeyCode(player.bindings.left)} / {formatKeyCode(player.bindings.right)}
-                              </div>
-                            </div>
-                            <div className="bg-[#111724] rounded p-1.5 border border-slate-800">
-                              <div className="text-slate-400">Jump</div>
-                              <div className="font-bold text-sky-400 mt-0.5">
+                          ) : (
+                            <div className="flex flex-col items-center gap-1.5 font-mono text-xs font-bold text-white">
+                              {/* Jump Keycap */}
+                              <div
+                                className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
+                                style={{ backgroundColor: colorObj.hex }}
+                                title="Jump"
+                              >
                                 {formatKeyCode(player.bindings.jump)}
                               </div>
-                            </div>
-                            <div className="bg-[#111724] rounded p-1.5 border border-slate-800">
-                              <div className="text-slate-400">Shoot</div>
-                              <div className="font-bold text-amber-400 mt-0.5">
-                                {formatKeyCode(player.bindings.shoot)}
+                              {/* Left / Right Keycaps */}
+                              <div className="flex items-center gap-1.5">
+                                <div
+                                  className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
+                                  style={{ backgroundColor: colorObj.hex }}
+                                  title="Move Left"
+                                >
+                                  {formatKeyCode(player.bindings.left)}
+                                </div>
+                                <div
+                                  className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
+                                  style={{ backgroundColor: colorObj.hex }}
+                                  title="Move Right"
+                                >
+                                  {formatKeyCode(player.bindings.right)}
+                                </div>
+                              </div>
+                              {/* Shoot Keycap */}
+                              <div
+                                className="px-2.5 py-0.5 rounded border border-white/70 text-[10px] uppercase tracking-wider mt-0.5"
+                                style={{ backgroundColor: colorObj.darkHex }}
+                                title="Shoot"
+                              >
+                                Shoot: {formatKeyCode(player.bindings.shoot)}
                               </div>
                             </div>
-                          </div>
-                        )}
+                          )}
+                        </div>
+
+                        {/* Bottom CONTROL Pill */}
+                        <div
+                          className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest text-white shadow"
+                          style={{ backgroundColor: colorObj.hex }}
+                        >
+                          {isBot ? 'ROBOT' : 'CONTROL'}
+                        </div>
                       </div>
                     );
                   })}
                 </div>
 
-                <button
-                  onClick={onStartMatch}
-                  className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-lg tracking-wide cursor-pointer shadow-xl shadow-amber-500/25"
-                >
-                  <Swords className="w-5 h-5" />
-                  <span>START BATTLE</span>
-                  <Play className="w-4 h-4 fill-current" />
-                </button>
+                <div className="pt-2">
+                  <button
+                    onClick={onStartMatch}
+                    className="inline-flex items-center justify-center gap-2.5 px-12 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-lg tracking-widest uppercase cursor-pointer shadow-xl shadow-amber-500/25 border-2 border-amber-300"
+                  >
+                    <Swords className="w-5 h-5" />
+                    <span>START</span>
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>
