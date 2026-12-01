@@ -234,7 +234,6 @@ export const ARENA_MAPS: Record<MapId, ArenaMap> = {
 export const MAP_LIST: ArenaMap[] = [
   ARENA_MAPS.classic,
   ARENA_MAPS.tower,
-  ARENA_MAPS.chaos,
   ARENA_MAPS.bridge,
   ARENA_MAPS.mini,
 ];

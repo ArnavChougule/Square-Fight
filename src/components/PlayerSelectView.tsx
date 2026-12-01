@@ -474,14 +474,72 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                         setPickedMap(m.id);
                         setMap(m.id);
                       }}
-                      className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
+                      className={`p-3 rounded-xl border text-left cursor-pointer transition-all space-y-2 ${
                         pickedMap === m.id
                           ? 'bg-amber-500/15 border-amber-500'
                           : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                       }`}
                     >
-                      <div className="font-display font-bold text-sm text-slate-100">{m.name}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5 truncate">{m.subtitle}</div>
+                      {/* Colorful Mini Arena Preview */}
+                      <svg
+                        viewBox={`0 0 ${m.width} ${m.height}`}
+                        className="w-full h-16 rounded border border-slate-700/80"
+                        style={{
+                          background: `linear-gradient(to bottom, ${m.bgTop}, ${m.bgBottom})`,
+                        }}
+                        preserveAspectRatio="xMidYMid meet"
+                      >
+                        {m.platforms.map((plat, idx) => (
+                          <rect
+                            key={idx}
+                            x={plat.x}
+                            y={plat.y}
+                            width={plat.w}
+                            height={plat.h}
+                            fill={plat.kind === 'platform' ? m.oneWayColor : m.platformColor}
+                            stroke={m.platformBorder}
+                            strokeWidth={2}
+                          />
+                        ))}
+                        {m.wormhole && (
+                          <rect
+                            x={m.wormhole.xStart}
+                            y={m.height - 14}
+                            width={m.wormhole.xEnd - m.wormhole.xStart}
+                            height={14}
+                            fill="#38BDF8"
+                            opacity={0.85}
+                          />
+                        )}
+                        {m.specialFeature === 'bounce_pad' && (
+                          <rect
+                            x={m.width / 2 - 40}
+                            y={m.height - 34}
+                            width={80}
+                            height={12}
+                            fill="#10B981"
+                          />
+                        )}
+                        {m.specialFeature === 'moving_platform' && (
+                          <rect
+                            x={m.width * 0.35}
+                            y={m.height * 0.52}
+                            width={130}
+                            height={16}
+                            fill="#38BDF8"
+                          />
+                        )}
+                        {m.specialFeature === 'portals' && (
+                          <>
+                            <circle cx={95} cy={m.height * 0.5} r={22} fill="none" stroke="#38BDF8" strokeWidth={5} />
+                            <circle cx={m.width - 95} cy={m.height * 0.5} r={22} fill="none" stroke="#A78BFA" strokeWidth={5} />
+                          </>
+                        )}
+                      </svg>
+                      <div>
+                        <div className="font-display font-bold text-sm text-slate-100">{m.name}</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5 truncate">{m.subtitle}</div>
+                      </div>
                     </button>
                   ))}
                 </div>
