@@ -210,7 +210,7 @@ export const GAME_MODES: Record<GameModeId, GameModeInfo> = {
     rulesSummary: '90s · Auto-Respawn · Most Eliminations Wins',
     defaults: {
       mode: 'CLASSIC',
-      durationSeconds: 180,
+      durationSeconds: 150,
       scoreLimit: 0,
       startingHealth: 100,
       respawnEnabled: true,
@@ -224,7 +224,7 @@ export const GAME_MODES: Record<GameModeId, GameModeInfo> = {
     rulesSummary: '90s · 3 Lives Each · Outlast All Rivals',
     defaults: {
       mode: 'LAST_PLAYER_STANDING',
-      durationSeconds: 180,
+      durationSeconds: 150,
       scoreLimit: 0,
       startingHealth: 100,
       respawnEnabled: false,
@@ -292,7 +292,7 @@ export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
   gameModeType: 'local',
   cpuDifficulty: 'medium',
   cpuCount: 1,
-  durationSeconds: 180,
+  durationSeconds: 150,
   scoreLimit: 0,
   startingHealth: 100,
   livesPerPlayer: 3,

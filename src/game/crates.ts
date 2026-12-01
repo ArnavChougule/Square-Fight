@@ -123,7 +123,7 @@ export function applyCrateEquipmentUpgrade(
   color: string;
 } {
   const prevLevel = player.equipmentLevel;
-  const nextLevel = (prevLevel < 5 ? prevLevel + 1 : 5) as EquipmentLevel;
+  const nextLevel = (prevLevel < 7 ? prevLevel + 1 : 7) as EquipmentLevel;
   const leveledUp = nextLevel > prevLevel;
   const equip = EQUIPMENT_LEVELS[nextLevel];
 

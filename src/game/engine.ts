@@ -465,7 +465,7 @@ export class ArenaGameEngine {
     let targetX = p.x + p.width / 2;
     let targetY = p.y + p.height / 2;
 
-    const cratePriority = diff === 'hard' ? (p.equipmentLevel < 5 ? 0.95 : 0.65) : diff === 'medium' ? 0.55 : 0.15;
+    const cratePriority = diff === 'hard' ? (p.equipmentLevel < 7 ? 0.95 : 0.65) : diff === 'medium' ? 0.55 : 0.15;
     if (state.wantsWormhole && wh) {
       targetX = whMid;
       targetY = this.map.height; // dive into bottom gap!

@@ -1,7 +1,7 @@
 import { DEFAULT_MATCH_SETTINGS, DEFAULT_PLAYER_SETUPS, DEFAULT_SETTINGS } from './constants';
 import { AppSettings, GameModeId, MapId } from './types';
 
-const STORAGE_KEY = 'arena_local_multiplayer_settings_v8';
+const STORAGE_KEY = 'arena_local_multiplayer_settings_v9';
 
 function normalizeMode(mode: unknown): GameModeId {
   return mode === 'LAST_PLAYER_STANDING' ? 'LAST_PLAYER_STANDING' : 'CLASSIC';
@@ -47,7 +47,7 @@ export function loadSettings(): AppSettings {
     mergedMatch.cpuDifficulty = (mergedMatch.cpuDifficulty === 'easy' || mergedMatch.cpuDifficulty === 'hard') ? mergedMatch.cpuDifficulty : 'medium';
     mergedMatch.cpuCount = Math.max(1, Math.min(3, Number(mergedMatch.cpuCount) || 1));
     mergedMatch.maxCratesOnMap = Math.max(2, Math.min(6, Number(mergedMatch.maxCratesOnMap) || 5));
-    mergedMatch.durationSeconds = Math.max(20, Math.min(240, Number(mergedMatch.durationSeconds) || 180));
+    mergedMatch.durationSeconds = Math.max(20, Math.min(240, Number(mergedMatch.durationSeconds) || 150));
 
     return {
       audio: { ...DEFAULT_SETTINGS.audio, ...(parsed.audio || {}) },
