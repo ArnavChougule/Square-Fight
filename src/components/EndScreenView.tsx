@@ -1039,8 +1039,9 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
       {/* Desktop-only Left Side Button: Vihaan's Game */}
       <div className="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-20">
         <a
-          href="#"
-          onClick={(e) => e.preventDefault()}
+          href="https://g6racing.netlify.app"
+          target="_blank"
+          rel="noopener noreferrer"
           className="group flex flex-col items-start gap-1 px-3.5 py-2.5 rounded-xl bg-[#111724]/90 hover:bg-[#161F30] border border-sky-500/40 hover:border-sky-400 shadow-lg transition-all max-w-[170px]"
         >
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 group-hover:text-sky-200">
@@ -1048,7 +1049,7 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
             <span>Vihaan&apos;s Game</span>
           </span>
           <span className="text-[10px] text-slate-400 leading-tight">
-            Check it out soon!
+            Play G6 Racing now!
           </span>
         </a>
       </div>

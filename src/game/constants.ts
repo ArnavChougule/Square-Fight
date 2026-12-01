@@ -9,12 +9,12 @@ import {
 } from './types';
 
 export const PLAYER_COLORS: PlayerColorOption[] = [
-  { id: 'cyan', name: 'Cobalt Sky', hex: '#38BDF8', lightHex: '#BAE6FD', darkHex: '#0284C7' },
-  { id: 'crimson', name: 'Crimson Red', hex: '#F43F5E', lightHex: '#FECDD3', darkHex: '#BE123C' },
-  { id: 'amber', name: 'Solar Amber', hex: '#F59E0B', lightHex: '#FDE68A', darkHex: '#B45309' },
-  { id: 'emerald', name: 'Jade Emerald', hex: '#10B981', lightHex: '#A7F3D0', darkHex: '#047857' },
-  { id: 'violet', name: 'Electric Violet', hex: '#A78BFA', lightHex: '#DDD6FE', darkHex: '#6D28D9' },
-  { id: 'pink', name: 'Neon Pink', hex: '#EC4899', lightHex: '#FBCFE8', darkHex: '#BE185D' },
+  { id: 'cyan', name: 'Ocean Blue', hex: '#2563EB', lightHex: '#93C5FD', darkHex: '#1D4ED8' },
+  { id: 'crimson', name: 'Coral Red', hex: '#E11D48', lightHex: '#FDA4AF', darkHex: '#9F1239' },
+  { id: 'amber', name: 'Sunflower Gold', hex: '#F59E0B', lightHex: '#FDE68A', darkHex: '#B45309' },
+  { id: 'emerald', name: 'Emerald Green', hex: '#059669', lightHex: '#6EE7B7', darkHex: '#065F46' },
+  { id: 'violet', name: 'Royal Purple', hex: '#7C3AED', lightHex: '#C4B5FD', darkHex: '#5B21B6' },
+  { id: 'pink', name: 'Rose Pink', hex: '#EC4899', lightHex: '#FBCFE8', darkHex: '#9D174D' },
   { id: 'black', name: 'Shadow Black', hex: '#18181B', lightHex: '#E2E8F0', darkHex: '#09090B' },
 ];
 

@@ -165,9 +165,8 @@ export class ArenaGameEngine {
       this.peakLevels.set(setup.id, 1);
 
       const diffLabel = cpuDifficulty ? cpuDifficulty.charAt(0).toUpperCase() + cpuDifficulty.slice(1) : '';
-      const playerName = isCpu
-        ? `Bot ${i} (${diffLabel})`
-        : (setup.name || `P${setup.id}`);
+      const defaultName = isCpu ? `Bot ${i} (${diffLabel})` : `P${setup.id}`;
+      const playerName = setup.name && setup.name !== `P${setup.id}` ? setup.name : defaultName;
 
       this.players.push({
         id: setup.id,
