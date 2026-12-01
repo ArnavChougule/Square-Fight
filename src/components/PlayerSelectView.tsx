@@ -34,6 +34,9 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
   const device = useDeviceInfo();
   const [step, setStep] = useState<WizardStep>(1);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [pickedMode, setPickedMode] = useState<GameModeId | null>(null);
+  const [pickedPlayType, setPickedPlayType] = useState<'solo' | 'local' | null>(null);
+  const [pickedMap, setPickedMap] = useState<MapId | 'random' | null>(null);
 
   const isSolo = settings.match.gameModeType === 'solo';
   const cpuCount = settings.match.cpuCount ?? 1;
@@ -175,11 +178,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     onClick={() => {
+                      setPickedMode('CLASSIC');
                       setGameMode('CLASSIC');
                       goTo(2);
                     }}
                     className={`p-5 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      settings.match.mode === 'CLASSIC'
+                      pickedMode === 'CLASSIC'
                         ? 'bg-amber-500/15 border-amber-500 shadow-lg'
                         : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                     }`}
@@ -195,11 +199,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
 
                   <button
                     onClick={() => {
+                      setPickedMode('LAST_PLAYER_STANDING');
                       setGameMode('LAST_PLAYER_STANDING');
                       goTo(2);
                     }}
                     className={`p-5 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      settings.match.mode === 'LAST_PLAYER_STANDING'
+                      pickedMode === 'LAST_PLAYER_STANDING'
                         ? 'bg-rose-500/15 border-rose-500 shadow-lg'
                         : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                     }`}
@@ -231,11 +236,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     onClick={() => {
+                      setPickedPlayType('local');
                       setGameType('local');
                       goTo(3);
                     }}
                     className={`p-5 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      !isSolo
+                      pickedPlayType === 'local'
                         ? 'bg-amber-500/15 border-amber-500 shadow-lg'
                         : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                     }`}
@@ -251,11 +257,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
 
                   <button
                     onClick={() => {
+                      setPickedPlayType('solo');
                       setGameType('solo');
                       goTo(3);
                     }}
                     className={`p-5 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      isSolo
+                      pickedPlayType === 'solo'
                         ? 'bg-sky-500/15 border-sky-500 shadow-lg'
                         : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                     }`}
@@ -443,9 +450,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   <button
-                    onClick={() => setMap('random')}
+                    onClick={() => {
+                      setPickedMap('random');
+                      setMap('random');
+                    }}
                     className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
-                      settings.match.mapId === 'random'
+                      pickedMap === 'random'
                         ? 'bg-amber-500/15 border-amber-500'
                         : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                     }`}
@@ -460,9 +470,12 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                   {MAP_LIST.map((m) => (
                     <button
                       key={m.id}
-                      onClick={() => setMap(m.id)}
+                      onClick={() => {
+                        setPickedMap(m.id);
+                        setMap(m.id);
+                      }}
                       className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
-                        settings.match.mapId === m.id
+                        pickedMap === m.id
                           ? 'bg-amber-500/15 border-amber-500'
                           : 'bg-[#0B0F17] border-slate-800 hover:border-slate-600'
                       }`}
@@ -559,39 +572,41 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                               <div className="text-amber-400 font-bold">Shoot Button</div>
                             </div>
                           ) : (
-                            <div className="flex flex-col items-center gap-1.5 font-mono text-xs font-bold text-white">
-                              {/* Jump Keycap */}
-                              <div
-                                className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
-                                style={{ backgroundColor: colorObj.hex }}
-                                title="Jump"
-                              >
-                                {formatKeyCode(player.bindings.jump)}
-                              </div>
-                              {/* Left / Right Keycaps */}
-                              <div className="flex items-center gap-1.5">
-                                <div
-                                  className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
+                            <div className="w-full space-y-1.5 font-mono text-[11px] font-bold text-white">
+                              <div className="flex items-center justify-between gap-2 bg-[#111724] px-2 py-1 rounded border border-slate-800">
+                                <span className="text-slate-400 font-normal">Jump</span>
+                                <span
+                                  className="px-2 py-0.5 rounded border border-white/70"
                                   style={{ backgroundColor: colorObj.hex }}
-                                  title="Move Left"
                                 >
-                                  {formatKeyCode(player.bindings.left)}
-                                </div>
-                                <div
-                                  className="w-8 h-8 rounded-md border-2 border-white/80 flex items-center justify-center shadow"
-                                  style={{ backgroundColor: colorObj.hex }}
-                                  title="Move Right"
-                                >
-                                  {formatKeyCode(player.bindings.right)}
-                                </div>
+                                  {formatKeyCode(player.bindings.jump)}
+                                </span>
                               </div>
-                              {/* Shoot Keycap */}
-                              <div
-                                className="px-2.5 py-0.5 rounded border border-white/70 text-[10px] uppercase tracking-wider mt-0.5"
-                                style={{ backgroundColor: colorObj.darkHex }}
-                                title="Shoot"
-                              >
-                                Shoot: {formatKeyCode(player.bindings.shoot)}
+                              <div className="flex items-center justify-between gap-2 bg-[#111724] px-2 py-1 rounded border border-slate-800">
+                                <span className="text-slate-400 font-normal">Left / Right</span>
+                                <span className="flex items-center gap-1">
+                                  <span
+                                    className="px-1.5 py-0.5 rounded border border-white/70"
+                                    style={{ backgroundColor: colorObj.hex }}
+                                  >
+                                    {formatKeyCode(player.bindings.left)}
+                                  </span>
+                                  <span
+                                    className="px-1.5 py-0.5 rounded border border-white/70"
+                                    style={{ backgroundColor: colorObj.hex }}
+                                  >
+                                    {formatKeyCode(player.bindings.right)}
+                                  </span>
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between gap-2 bg-[#111724] px-2 py-1 rounded border border-slate-800">
+                                <span className="text-slate-400 font-normal">Shoot</span>
+                                <span
+                                  className="px-2 py-0.5 rounded border border-white/70"
+                                  style={{ backgroundColor: colorObj.darkHex }}
+                                >
+                                  {formatKeyCode(player.bindings.shoot)}
+                                </span>
                               </div>
                             </div>
                           )}

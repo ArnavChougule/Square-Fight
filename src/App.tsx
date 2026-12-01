@@ -54,6 +54,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col relative pb-8">
+      {screen !== 'SETTINGS' && (
+        <button
+          onClick={() => setScreen('SETTINGS')}
+          title="Settings"
+          className="fixed top-3 right-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111724]/90 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 shadow-lg cursor-pointer transition-colors"
+        >
+          <Settings className="w-3.5 h-3.5 text-amber-400" />
+          <span>Settings</span>
+        </button>
+      )}
       {screen === 'MAIN_MENU' && (
         <main className="flex-1 flex items-center justify-center p-6">
           <div className="w-full max-w-md bg-[#111724] border border-slate-800 rounded-xl p-8 text-center space-y-7 shadow-2xl">
