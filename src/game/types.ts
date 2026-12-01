@@ -10,7 +10,7 @@ export type GameModeId = 'CLASSIC' | 'LAST_PLAYER_STANDING';
 
 export type MapId = 'classic' | 'tower' | 'chaos' | 'bridge' | 'mini';
 
-export type EquipmentLevel = 1 | 2 | 3 | 4 | 5;
+export type EquipmentLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export type ProjectileShape = 'circle' | 'diamond' | 'triangle' | 'orb' | 'star';
 
