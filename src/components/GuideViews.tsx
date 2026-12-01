@@ -14,7 +14,7 @@ interface SubViewProps {
 }
 
 export const HowToPlayView: React.FC<SubViewProps> = ({ onBack }) => {
-  const levels: EquipmentLevel[] = [1, 2, 3, 4, 5];
+  const levels: EquipmentLevel[] = [1, 2, 3, 4, 5, 6, 7];
   const device = useDeviceInfo();
 
   return (
