@@ -5,6 +5,7 @@ import { GAME_MODES } from '../game/constants';
 import { useDeviceInfo } from '../game/device';
 import { ARENA_MAPS } from '../game/maps';
 import { MatchResult } from '../game/types';
+import { MenuBackdrop } from './MenuBackdrop';
 
 interface EndScreenViewProps {
   result: MatchResult;
@@ -965,12 +966,13 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
   if (device.isTouchDevice) {
     return (
       <div className="relative h-screen w-screen overflow-hidden bg-[#0B0F17] text-slate-100 flex flex-col justify-between p-3">
+        <MenuBackdrop />
         <canvas
           ref={canvasRef}
           className="pointer-events-none fixed inset-0 z-0"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between max-w-2xl w-full mx-auto bg-[#111724]/95 border border-slate-800 rounded-xl p-3 shadow-2xl">
+        <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between max-w-2xl w-full mx-auto bg-[#111724]/90 backdrop-blur-md border-2 border-amber-500/40 rounded-xl p-3 shadow-[0_0_60px_-15px_rgba(236,72,153,0.45)]">
           {/* Compact Winner Header */}
           <div className="text-center border-b border-slate-800 pb-2">
             <div className="inline-flex items-center gap-1.5 text-amber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
@@ -1029,6 +1031,7 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
 
   return (
     <div className="relative min-h-screen overflow-hidden">
+      <MenuBackdrop />
       {/* Fullscreen Fireworks, Confetti Cannons & Rising Sparks */}
       <canvas
         ref={canvasRef}
