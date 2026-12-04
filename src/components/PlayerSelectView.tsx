@@ -15,6 +15,7 @@ import { GAME_MODES, PLAYER_COLORS, formatKeyCode } from '../game/constants';
 import { useDeviceInfo } from '../game/device';
 import { MAP_LIST } from '../game/maps';
 import { AppSettings, GameModeId, MapId } from '../game/types';
+import { MenuBackdrop } from './MenuBackdrop';
 
 interface PlayerSelectViewProps {
   settings: AppSettings;
@@ -123,9 +124,10 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col justify-between max-w-5xl mx-auto px-4 sm:px-8 py-4 sm:py-6">
+    <div className="relative min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col justify-between max-w-5xl mx-auto px-4 sm:px-8 py-4 sm:py-6">
+      <MenuBackdrop />
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+      <div className="relative z-10 flex items-center justify-between border-b border-slate-800/80 pb-3">
         <button
           onClick={handleBack}
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
@@ -152,7 +154,7 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
       </div>
 
       {/* Sliding Rectangular Card Area */}
-      <div className="flex-1 flex items-center justify-center py-4 overflow-hidden">
+      <div className="relative z-10 flex-1 flex items-center justify-center py-4 overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={step}
@@ -161,7 +163,7 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: direction * -60, opacity: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="w-full max-w-3xl bg-[#111724] border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl"
+            className="w-full max-w-3xl bg-[#111724]/90 backdrop-blur-md border-2 border-violet-500/40 rounded-2xl p-5 sm:p-8 shadow-[0_0_70px_-15px_rgba(139,92,246,0.4)]"
           >
             {/* STEP 1: Game Mode */}
             {step === 1 && (
@@ -685,7 +687,7 @@ export const PlayerSelectView: React.FC<PlayerSelectViewProps> = ({
                 <div className="pt-2">
                   <button
                     onClick={onStartMatch}
-                    className="inline-flex items-center justify-center gap-2.5 px-12 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-lg tracking-widest uppercase cursor-pointer shadow-xl shadow-amber-500/25 border-2 border-amber-300"
+                    className="inline-flex items-center justify-center gap-2.5 px-12 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-slate-950 font-display font-extrabold text-lg tracking-widest uppercase cursor-pointer shadow-xl shadow-rose-500/30 border-2 border-amber-300"
                   >
                     <Swords className="w-5 h-5" />
                     <span>START</span>

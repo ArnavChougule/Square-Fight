@@ -1140,7 +1140,7 @@ export class ArenaGameEngine {
               plat.h
             )
           ) {
-            if (proj.shape === 'triangle' && plat.kind === 'wall') {
+            if ((proj.shape === 'triangle' || proj.level === 7) && plat.kind === 'wall') {
               proj.vx = -proj.vx;
               proj.x = proj.vx > 0 ? plat.x + plat.w + wallHitRadius + 1 : plat.x - wallHitRadius - 1;
               soundEngine.playImpact(false, proj.level);

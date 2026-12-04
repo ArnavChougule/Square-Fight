@@ -932,6 +932,55 @@ function drawEquipmentSilhouette(
       }
       break;
     }
+    case 6: {
+      // LEVEL 6: Solar Railgun - long twin-rail sniper barrel with glowing amber core
+      ctx.fillStyle = '#1E293B';
+      ctx.fillRect(baseX - 4, baseY - 6, 26, 12);
+      ctx.fillStyle = color;
+      ctx.fillRect(baseX + 2, baseY - 7, 22, 3);
+      ctx.fillRect(baseX + 2, baseY + 4, 22, 3);
+      ctx.fillStyle = '#FEF08A';
+      ctx.fillRect(baseX + 4, baseY - 1.5, 22, 3);
+
+      if (flashing) {
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath();
+        ctx.arc(baseX + 28, baseY, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+    case 7: {
+      // LEVEL 7: Omega Nova - wide plasma cannon with dual energy fins & pulsing core
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(baseX - 5, baseY - 8, 22, 16);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(baseX + 4, baseY - 8);
+      ctx.lineTo(baseX + 18, baseY - 13 - bob);
+      ctx.lineTo(baseX + 22, baseY - 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(baseX + 4, baseY + 8);
+      ctx.lineTo(baseX + 18, baseY + 13 + bob);
+      ctx.lineTo(baseX + 22, baseY + 6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#FBCFE8';
+      ctx.beginPath();
+      ctx.arc(baseX + 18, baseY, 5 + bob * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (flashing) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(baseX + 25, baseY, 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
   }
 
   ctx.restore();

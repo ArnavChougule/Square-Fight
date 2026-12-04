@@ -1016,7 +1016,7 @@ export const EndScreenView: React.FC<EndScreenViewProps> = ({
             </button>
             <button
               onClick={onRematch}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg shadow-amber-500/25"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg shadow-rose-500/30"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Play Again</span>

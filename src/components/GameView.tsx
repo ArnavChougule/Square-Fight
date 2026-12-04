@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, LogOut, Volume2, VolumeX, Smartphone } from 'lucide-react';
+import { Pause, Play, RotateCcw, LogOut, Volume2, VolumeX, Smartphone, Maximize2, Minimize2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { soundEngine } from '../game/audio';
 import { formatKeyCode } from '../game/constants';
@@ -111,6 +111,27 @@ export const GameView: React.FC<GameViewProps> = ({
   const [countdown, setCountdown] = useState(3);
   const [hud, setHud] = useState<HudSnapshot | null>(null);
   const [mapName, setMapName] = useState('');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const docEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void>;
+    };
+    const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> };
+    if (!document.fullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen().catch(() => {});
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen().catch(() => {});
+    }
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -331,6 +352,18 @@ export const GameView: React.FC<GameViewProps> = ({
             </div>
             <div className="text-[10px] text-slate-400 mt-0.5 whitespace-nowrap">{mapName}</div>
           </div>
+
+          <button
+            onClick={toggleFullscreen}
+            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+            className="p-2 rounded-md bg-[#121A2B] hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors cursor-pointer"
+          >
+            {isFullscreen ? (
+              <Minimize2 className="w-4 h-4 text-sky-400" />
+            ) : (
+              <Maximize2 className="w-4 h-4 text-sky-400" />
+            )}
+          </button>
 
           <button
             onClick={toggleMute}
